@@ -49,7 +49,13 @@ header{padding-top:max(22px,env(safe-area-inset-top))}
 @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(242,131,34,0)}}
 
 /* presença */
-.cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:18px 18px 18px 22px}
+.cta{display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:4px 18px 4px 22px}
+.fr{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;padding:16px 0}
+.fr+.fr{border-top:1px solid var(--line)}
+.cta.aval #frAval{order:-1}
+.cta.aval #frAval+.fr{border-top:1px solid var(--line)}
+.cta.aval #frPres{border-top:1px solid var(--line)}
+.cta.aval #frAval{border-top:0}
 .cta p{margin:0;flex:1 1 220px;color:#d3deea}
 .cta p b{display:block;color:#fff;font:800 20px/1.2 Archivo,sans-serif;margin-bottom:2px}
 .lk{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;background:var(--or);color:#fff;font-weight:700;text-decoration:none;font-size:16px;border:2px solid var(--or)}
@@ -57,6 +63,9 @@ header{padding-top:max(22px,env(safe-area-inset-top))}
 .lk.ghost{background:transparent;border-color:#fff}
 .lk.ghost:hover{background:rgba(255,255,255,.1)}
 .lk svg{flex:none}
+.lk.ghost{color:#fff}
+.inl{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:14px;font-weight:700;color:var(--or);text-decoration:none}
+.inl:hover{text-decoration:underline}
 .lk[aria-disabled=true]{opacity:.45;pointer-events:none}
 
 /* cartão de embarque */
@@ -189,11 +198,14 @@ footer small{color:var(--mut)}
       <div class="live" id="live"><i></i><span id="liveTxt"></span></div>
 
       <div class="cta" id="presenca">
-        <p><b>Registre sua presença</b>Preencha a lista de presença da Jornada.</p>
-        <a class="lk" href="https://forms.cloud.microsoft/r/giR5dZPxjb" target="_blank" rel="noopener">
-          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="2" width="14" height="16" rx="3" fill="none" stroke="#fff" stroke-width="2"/><path d="M6.5 10l2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Registrar presença
-        </a>
+        <div class="fr" id="frPres">
+          <p><b>Registre sua presença</b>Preencha a lista de presença da Jornada.</p>
+          <a class="lk" id="btnPres" href="https://forms.cloud.microsoft/r/giR5dZPxjb" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="2" width="14" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 10l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Registrar presença</a>
+        </div>
+        <div class="fr" id="frAval">
+          <p><b>Avalie o evento</b>Conte o que achou da Jornada. Sua opinião orienta as próximas edições.</p>
+          <a class="lk ghost" id="btnAval" href="https://forms.cloud.microsoft/r/vV7ZYMCtTm" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.5l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Avaliar o evento</a>
+        </div>
       </div>
 
       <div class="pass" role="group" aria-label="Cartão de embarque">
@@ -227,7 +239,7 @@ footer small{color:var(--mut)}
     <a href="#palestras"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span>Palestras</span></a>
     <a href="#a-bordo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M8 10h8M4 14a8 8 0 0 0 16 0"/></svg><span>A bordo</span></a>
     <a href="#fotos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M9 6l1.5-2.5h3L15 6"/></svg><span>Fotos</span></a>
-    <a href="#presenca" class="pr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>Presença</span></a>
+    <a href="#presenca" class="pr" id="navPr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>Presença</span></a>
   </div>
 </nav>
 
@@ -317,6 +329,17 @@ footer small{color:var(--mut)}
       </div>
     </div>
   </section>
+  <section class="band" id="avaliacao">
+    <div class="wrap">
+      <h2>Avalie o evento</h2>
+      <p class="lead">Conte como foi a sua experiência na Jornada da Liderança 2026. As respostas ajudam a organização a planejar as próximas edições.</p>
+      <div class="ph">
+        <div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.5l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <div><h3>Avaliação de reação</h3><p>Responda pelo formulário oficial da organização.</p></div>
+        <div class="acts"><a class="lk" href="https://forms.cloud.microsoft/r/vV7ZYMCtTm" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.5l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Responder avaliação</a></div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -338,7 +361,7 @@ const ROTA = [
   ['14h30','Bate-papo sobre carreira com Rogério Vida e Marilia Loyola','',1],
   ['15h30','Convite para navegação'],
   ['16h00','Coquetel'],
-  ['17h00','Encerramento'],
+  ['17h00','Encerramento','',0,1],
   ['18h00','Desembarque']
 ];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -358,8 +381,20 @@ function drawRoute(dataEvento){
   }
   routeEl.innerHTML = ROTA.map((r,i) => {
     const cls = [r[3] ? 'hl' : '', during && i===cur ? 'now' : '', during && i<cur ? 'past' : ''].join(' ').trim();
-    return `<li class="${cls}"><time>${r[0]}</time><span class="dot"></span><p>${esc(r[1])}${r[2] ? `<small>${esc(r[2])}</small>` : ''}</p></li>`;
+    return `<li class="${cls}"><time>${r[0]}</time><span class="dot"></span><p>${esc(r[1])}${r[2] ? `<small>${esc(r[2])}</small>` : ''}${r[4] ? '<br><a class="inl" href="#avaliacao">Avalie o evento →</a>' : ''}</p></li>`;
   }).join('');
+  let aval = false;
+  if (dataEvento){
+    const now = new Date();
+    const today = now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+    aval = today > dataEvento || (today === dataEvento && now.getHours()*60 + now.getMinutes() >= mins('16h00'));
+  }
+  document.querySelector('.cta').classList.toggle('aval', aval);
+  document.getElementById('btnAval').className = aval ? 'lk' : 'lk ghost';
+  document.getElementById('btnPres').className = aval ? 'lk ghost' : 'lk';
+  const np = document.getElementById('navPr');
+  np.setAttribute('href', aval ? '#avaliacao' : '#presenca');
+  np.querySelector('span').textContent = aval ? 'Avaliar' : 'Presença';
   const live = document.getElementById('live');
   live.classList.toggle('on', during);
   if (during){
